@@ -16,6 +16,7 @@ Exclusivamente HTML5, CSS3 y JavaScript nativo. Sin frameworks, sin dependencias
 
 ## Estructura
 
+```text
 .
 ├── index.html
 ├── assets/
@@ -25,32 +26,29 @@ Exclusivamente HTML5, CSS3 y JavaScript nativo. Sin frameworks, sin dependencias
 │   │   └── main.js
 │   └── img/
 │       ├── favicon.svg
-|       └── cover.svg
-├─── hom/
-|
-├─── public/
-|
-├─── scripts/
-|     ├── verify.js
-|
-├─── views/
-|     ├── about/
-|     |     └── index.html
-|     ├── github/
-|     |    └── index.html
-|     ├── repositories/
-|     |    └── index.html
-|     ├── technology/
-|         └── index.html
-|
-├─── manifest.json
-|
-├─── packege-json
-|
-├───
-|
+│       └── cover.svg
+├── hom/
+|   └── config.json
+|      
+├── public/
+├── scripts/
+│   └── verify.js
+├── views/
+│   ├── about/
+│   │   └── index.html
+│   ├── github/
+│   │   └── index.html
+│   ├── repositories/
+│   │   └── index.html
+│   └── technology/
+│       └── index.html
+├── manifest.json
+├── package.json
 ├── README.md
 └── .nojekyll
+```
+
+---
 
 
 
