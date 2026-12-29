@@ -15,7 +15,7 @@ Perfil oficial: <https://github.com/soyrobinlion>
 Exclusivamente HTML5, CSS3 y JavaScript nativo. Sin frameworks, sin dependencias y sin compilación.
 
 ## Estructura
-```
+
 .
 ├── index.html
 ├── assets/
@@ -25,10 +25,32 @@ Exclusivamente HTML5, CSS3 y JavaScript nativo. Sin frameworks, sin dependencias
 │   │   └── main.js
 │   └── img/
 │       ├── favicon.svg
-│       └── cover.svg
+|       └── cover.svg
+├─── hom/
+|
+├─── public/
+|
+├─── scripts/
+|     ├── verify.js
+|
+├─── views/
+|     ├── about/
+|     |     └── index.html
+|     ├── github/
+|     |    └── index.html
+|     ├── repositories/
+|     |    └── index.html
+|     ├── technology/
+|         └── index.html
+|
+├─── manifest.json
+|
+├─── packege-json
+|
+├───
+|
 ├── README.md
 └── .nojekyll
-```
 
 
 

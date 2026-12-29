@@ -1,6 +1,3 @@
-#!/usr/bin/env node
-/* Build verification for SOYROBINLION static site.
-   No compilation, no bundling — validates the static deliverable. */
 const fs = require("fs");
 const path = require("path");
 
@@ -11,13 +8,12 @@ function fail(msg) {
   console.error("  ✖ " + msg);
   errors++;
 }
+
 function ok(msg) {
   console.log("  ✓ " + msg);
 }
 
 console.log("SOYROBINLION build verification\n");
-
-// 1. Required files exist
 console.log("1. Required files");
 const required = [
   "index.html",
@@ -28,14 +24,15 @@ const required = [
   "README.md",
   ".nojekyll",
 ];
+
 for (const f of required) {
   if (fs.existsSync(path.join(root, f))) ok(f);
   else fail("missing " + f);
 }
 
-// 2. JS syntax valid
 console.log("\n2. JavaScript syntax");
 const jsPath = path.join(root, "assets/js/main.js");
+
 if (fs.existsSync(jsPath)) {
   try {
     new Function(fs.readFileSync(jsPath, "utf8"));
@@ -45,7 +42,6 @@ if (fs.existsSync(jsPath)) {
   }
 }
 
-// 3. No banned frameworks/imports (detect real usage, not innocent substrings)
 console.log("\n3. No banned frameworks");
 const bannedPatterns = [
   /\bimport\s+[^;]*from\s+['"]react\b/i,
@@ -64,8 +60,10 @@ const bannedPatterns = [
   /\/\* @ts-ignore\b/i,
   /lang=["']tsx?["']/i,
 ];
+
 const scanFiles = ["index.html", "assets/css/styles.css", "assets/js/main.js"];
 let bannedFound = false;
+
 for (const f of scanFiles) {
   const full = path.join(root, f);
   if (!fs.existsSync(full)) continue;
@@ -77,14 +75,14 @@ for (const f of scanFiles) {
     }
   }
 }
-if (!bannedFound) ok("no banned frameworks detected");
 
-// 4. HTML references resolve
+if (!bannedFound) ok("no banned frameworks detected");
 console.log("\n4. Asset references in index.html");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const refRe = /(?:src|href)="(\.\/[^"]+)"/g;
 let m;
 let refCount = 0;
+
 while ((m = refRe.exec(html)) !== null) {
   refCount++;
   const ref = m[1];
@@ -92,15 +90,10 @@ while ((m = refRe.exec(html)) !== null) {
   if (fs.existsSync(path.join(root, local))) ok(ref);
   else fail("broken reference: " + ref);
 }
-if (refCount === 0) fail("no local references found");
 
-// 5. No package dependencies required at runtime
+if (refCount === 0) fail("no local references found");
 console.log("\n5. No runtime dependencies");
 ok("site is static; no npm install needed to serve");
 
-// Result
-console.log(
-  "\n" +
-    (errors === 0 ? "BUILD PASSED" : "BUILD FAILED (" + errors + " error(s))"),
-);
+console.log("\n" + (errors === 0 ? "BUILD PASSED" : "BUILD FAILED (" + errors + " error(s))"),);
 process.exit(errors === 0 ? 0 : 1);
